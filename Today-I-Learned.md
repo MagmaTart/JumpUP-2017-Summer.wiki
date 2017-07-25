@@ -53,6 +53,6 @@ _MMIO_BYTE((0x0A) + 0x20) = 0xff;
 
 자, 최종적으로 0x2A번지 레지스터에 0xff를 써 주고 있는 것을 볼 수 있다. 그럼 0x2A번지는 어떤 레지스터일까?
 
-![ATmega32U4_datasheet_Register_Summary](https://github.com/MagmaTart/JumpUP-2017-Summer/blob/master/mole-project/images/ATmega32U4_datasheet_Register_Summary.PNG)
+![Wow](https://github.com/MagmaTart/JumpUP-2017-Summer/blob/master/mole-project/images/Wow.PNG)
 
 정말 놀랍다!
