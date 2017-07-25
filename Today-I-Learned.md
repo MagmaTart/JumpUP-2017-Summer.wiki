@@ -9,10 +9,13 @@
 ```
 
 이 소스 코드가 실행되는 타겟 보드가 ATmega32U4이면, ```<avr/iom32U4.h>```을 include하라는 소리다. ```<avr/iom32U4.h>```의 내용을 보면, 다음과 같은 코드가 기술되어 있는 것을 볼 수 있다.
-![ATmega32U4_datasheet_Register_Summary](https://github.com/MagmaTart/JumpUP-2017-Summer/blob/master/mole-project/images/ATmega32U4_datasheet_Register_Summary.PNG)
 ```
 #define DDRD  _SFR_IO8(0x11)
 ```
+
+0x11은 무슨 주소일까? Register Summary를 참고해 보자.
+
+![ATmega32U4_datasheet_Register_Summary](https://github.com/MagmaTart/JumpUP-2017-Summer/blob/master/mole-project/images/ATmega32U4_datasheet_Register_Summary.PNG)
 
 DDRD가 무엇인지는 알았다. __SFR_IO8__이라는 매크로 함수로 정의되어 있는데, 이는 어디서 찾을 수 있을까?
 
@@ -52,6 +55,8 @@ _MMIO_BYTE((0x0A) + 0x20) = 0xff;
 ```
 
 자, 최종적으로 0x2A번지 레지스터에 0xff를 써 주고 있는 것을 볼 수 있다. 그럼 0x2A번지는 어떤 레지스터일까?
+
+Register Summary를 참조해 보자.
 
 ![Wow](https://github.com/MagmaTart/JumpUP-2017-Summer/blob/master/mole-project/images/Wow.PNG)
 
