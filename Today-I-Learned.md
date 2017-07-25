@@ -9,11 +9,14 @@
 ```
 
 이 소스 코드가 실행되는 타겟 보드가 ATmega32U4이면, ```<avr/iom32U4.h>```을 include하라는 소리다. ```<avr/iom32U4.h>```의 내용을 보면, 다음과 같은 코드가 기술되어 있는 것을 볼 수 있다.
+
+![iom32u4_inner](https://github.com/MagmaTart/JumpUP-2017-Summer/blob/master/mole-project/images/iom32u4_inner.PNG)
+
 ```
-#define DDRD  _SFR_IO8(0x11)
+#define DDRD  _SFR_IO8(0x0A)
 ```
 
-0x11은 무슨 주소일까? Register Summary를 참고해 보자.
+0x0A는 무슨 주소일까? Register Summary를 참고해 보자.
 
 ![ATmega32U4_datasheet_Register_Summary](https://github.com/MagmaTart/JumpUP-2017-Summer/blob/master/mole-project/images/ATmega32U4_datasheet_Register_Summary.PNG)
 
