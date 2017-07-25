@@ -1,6 +1,5 @@
 # 2017/07/25
 <avr/io.h> 헤더 파일 내부를 보면, 다음과 같은 부분이 있다.
 
-`#elif defined (__AVR_ATmega128__)`
-
- `#include <avr/iom128.h>`
+`#elif defined (__AVR_ATmega128__)\n
+ #include <avr/iom128.h>`
