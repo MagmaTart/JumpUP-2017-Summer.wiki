@@ -40,7 +40,7 @@ DDRD가 무엇인지는 알았다. __SFR_IO8__이라는 매크로 함수로 정�
 
 ![sfr_defs_h_part2](https://github.com/MagmaTart/JumpUP-2017-Summer/blob/master/mole-project/images/sfr_defs_h_part2.PNG)
 
-매크로 함수의 입력으로 넘어온 메모리의 주소를 unsigned 8비트 정수로 캐스팅해주고 있었다. 이제 ```__SFR_OFFSET```의 정의를 찾아보니 이랬다. 
+매크로 함수의 입력으로 넘어온 메모리의 주소를 unsigned 8비트 정수 포인터로 캐스팅해주고 있었다. 이제 ```__SFR_OFFSET```의 정의를 찾아보니 이랬다. 
 
 ![sfr_defs_h_part3](https://github.com/MagmaTart/JumpUP-2017-Summer/blob/master/mole-project/images/sfr_defs_h_part3.PNG)
 
