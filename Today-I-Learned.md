@@ -1,3 +1,28 @@
+# 2017/07/26
+버튼 입력 처리를 인터럽트로 하기 위하여, ATmega32U4에서의 인터럽트를 다시 정리해보았다.
+
+일단 인터럽트 관련한 처리를 하기 위해서, __interrupt.h__ 헤더 파일을 인클루드해준다.
+```
+#include <avr/interrupt.h>
+```
+모든 외부 인터럽트의 처리를 가능하게 하기 위해서, __SREG__ 레지스터의 __I__ 비트를 1로 설정해주어야 한다. 이 작업은 다행히도 ```sei()```라는 함수가 처리해 준다.
+
+이제 인터럽트를 설정해주어야 하는데, 두 가지의 레지스터가 사용된다. 바로 __EICRA/EICRB__와 __EIMSK__이다.
+ATmega32U4의 데이터시트를 보면, 총 8개의 외부 인터럽트가 존재하는 것을 알 수 있다. __INT0__부터 __INT7__ 까지인데, __EICRA__는 __INT0~INT3__을 담당하고, __EICRB__는 __INT4~INT7__을 담당한다. 나는 4개의 버튼을 INT0~3을 이용해 처리할 것이므로, __EICRA__를 사용하기로 했다.
+
+그리고 __EICRA__의 구성을 찾아보았다.
+![EICRA](https://github.com/MagmaTart/JumpUP-2017-Summer/blob/master/mole-project/images/EICRA.PNG)
+
+보다시피, __ISCn0, ISCn1__들의 묶음으로 이루어진 레지스터이다. 직감적으로 보아도 앞 숫자는 인터럽트 번호인 것 같다. 뒷 숫자까지 해서 각 비트의 의미를 설명해놓은 표를 찾았다.
+![ISCn0_1](https://github.com/MagmaTart/JumpUP-2017-Summer/blob/master/mole-project/images/ISCn0_1.PNG)
+
+예를 들어, __ISC31 == 1이고 ISC30 == 0__이면, INT3에서 하강에지 신호가 들어왔을 경우 인터럽트를 요청한다는 의미가 된다. 이 프로젝트에서는 버튼 입력을 하강에지 인터럽트로 처리할 것이므로, 0~3까지의 n에 대해서 __ISCn1 = 1, ISCn0 = 0__을 설정해주면 될 것이다.
+
+이제 __EIMSK__ 레지스터를 이용하여 __INT3~INT0__의 인터럽트를 허용 설정해주어야 한다. __EIMSK__ 레지스터의 구조는 다음과 같다.
+![EIMSK](https://github.com/MagmaTart/JumpUP-2017-Summer/blob/master/mole-project/images/EIMSK.PNG)
+
+상위 4개의 비트인 __INT3, INT2, INT1, INT0__ 비트를 1로 설정해주면 인터럽트가 허용된다.
+
 # 2017/07/25
 ```DDRD = 0xff```라는 코드는 어떻게 동작할까? 직접 알아보자.
 
