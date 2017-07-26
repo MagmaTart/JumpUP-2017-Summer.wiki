@@ -8,7 +8,7 @@
 모든 외부 인터럽트의 처리를 가능하게 하기 위해서, __SREG__ 레지스터의 __I__ 비트를 1로 설정해주어야 한다. 이 작업은 다행히도 ```sei()```라는 함수가 처리해 준다.
 
 이제 인터럽트를 설정해주어야 하는데, 두 가지의 레지스터가 사용된다. 바로 __EICRA/EICRB__와 __EIMSK__이다.
-ATmega32U4의 데이터시트를 보면, 총 8개의 외부 인터럽트가 존재하는 것을 알 수 있다. __INT0__부터 __INT7__ 까지인데, __EICRA__는 __INT0~INT3__을 담당하고, __EICRB__는 __INT4~INT7__을 담당한다. 나는 4개의 버튼을 INT0~3을 이용해 처리할 것이므로, __EICRA__를 사용하기로 했다.
+ATmega32U4의 데이터시트를 보면, 총 8개의 외부 인터럽트가 존재하는 것을 알 수 있다. __INT0__부터 __INT7__ 까지인데, __EICRA__는 __INT0, INT1, INT2, INT3__을 담당하고, __EICRB__는 __INT4, INT5, INT6, INT7__을 담당한다. 나는 4개의 버튼을 INT0~3을 이용해 처리할 것이므로, __EICRA__를 사용하기로 했다.
 
 그리고 __EICRA__의 구성을 찾아보았다.
 ![EICRA](https://github.com/MagmaTart/JumpUP-2017-Summer/blob/master/mole-project/images/EICRA.PNG)
