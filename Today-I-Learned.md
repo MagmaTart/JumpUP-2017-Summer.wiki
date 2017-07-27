@@ -3,13 +3,13 @@
 
 이들은 리눅스에서 간단히 확인 가능하다. 리눅스의 root 디렉터리 밑에는 proc이라는 디렉터리가 있다.
 
-//사진 : proc_ls
+![proc_ls](https://github.com/MagmaTart/JumpUP-2017-Summer/blob/master/mole-project/images/proc_ls.PNG)
 
 이 디렉터리의 하위 파일들과 디렉터리들은 __실제 파일이 아니다.__ 이 디렉터리는 커널의 일부를 보여주기 위한 가상의 디렉터리이다. 이 디렉터리의 파일들은 모두 현재 리눅스의 메모리 상에 있는 내용을 가상으로 파일화 시켜놓은 것들이다. 숫자 이름의 하위 디렉터리들이 많이 보이는데, 이것들은 모두 현재 동작중인 프로세스들의 PID이다.
 
 하위 파일 kallsyms에는, 메모리 내의 모든 Symbol들의 정보가 담겨 있다.
 
-//사진 : kallsyms
+![kallsyms](https://github.com/MagmaTart/JumpUP-2017-Summer/blob/master/mole-project/images/kallsyms.PNG)
 
 현재 메모리의 모든 Symbol들의 주소와 이름들이다. 그리고 조사하면서 알아낸 것인데, 루트 권한으로 실행하지 않을 경우 주소값은 보여주지 않는다.
 
@@ -17,7 +17,7 @@
 
 하드웨어 인터럽트 발생 시, CPU는 해당 Interrupt Vector의 Address로 점프한다. 그런데 아래 사진에 보면, Interrupt Vector들의 크기는 모두 2바이트이다. 서비스 루틴을 담을 수 없다.
 
-//사진 : Interrupt_vectors
+![Interrupt_vectors](https://github.com/MagmaTart/JumpUP-2017-Summer/blob/master/mole-project/images/Interrupt_vectors.PNG)
 
 Interrupt Vector에는 서비스 루틴이 들어가는 것이 아니라, 서비스 루틴으로 점프하기 위한 주소만 담겨져 있다.
 
@@ -29,13 +29,13 @@ Register Bank 내의 명령을 실행하기 전에 새로운 명령어를 Fetch�
 
 아래 사진은 I/O 핀의 구조이다.
 
-//사진 : IO_structure
+![IO_structure](https://github.com/MagmaTart/JumpUP-2017-Summer/blob/master/mole-project/images/IO_structure.PNG)
 
 그냥 보면 엄청 복잡해 보이지만, 중요한 부분만 보면 된다고 소장님께서 말씀해주셨다.
 
 이건 버퍼다.
 
-///사진 : Buffer
+![Buffer](https://github.com/MagmaTart/JumpUP-2017-Summer/blob/master/mole-project/images/Buffer.PNG)
 
 여기서 버퍼는, 원래 기능과 비슷하게 전류의 흐름을 제어하는 용도로 사용된다. 우리가 평소 사용하는 DDR, PORT, PIN 레지스터들은 __D 플립플롭__이라는 소자로 이루어져 있다. D 플립플롭 1개당 한 비트이므로, 8개가 모여 1 바이트의 레지스터를 만들게 되는 것이다.
 
